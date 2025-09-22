@@ -1,0 +1,160 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>LAN Chat</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+    }
+
+    .app {
+      margin: auto;
+      width: 100%;
+      max-width: 900px;
+      height: 90vh;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 12px;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+
+    .panel {
+      background: #f6f6f9;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .messages {
+      flex: 1;
+      overflow: auto;
+      padding: 8px;
+      gap: 8px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .msg {
+      padding: 8px;
+      border-radius: 8px;
+      max-width: 75%;
+    }
+
+    .mine {
+      align-self: flex-end;
+      background: #dfeafe;
+    }
+
+    .other {
+      align-self: flex-start;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .meta {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 6px;
+    }
+
+    .inputRow {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    button {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 0;
+      background: #2563eb;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .users {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .user {
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .topbar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .hostname {
+      font-weight: 600;
+    }
+
+    .typing {
+      font-size: 12px;
+      color: #444;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <div class="panel" id="chatPanel">
+      <div class="topbar">
+        <div>
+          <div class="hostname">LAN Chat</div>
+          <div id="status" style="font-size:12px;color:#666">Connecting...</div>
+        </div>
+        <div style="margin-left:auto">
+          <input id="nameInput" type="text" placeholder="Your name"
+            style="padding:6px;border-radius:6px;border:1px solid #ddd" />
+          <button id="joinBtn">Join</button>
+        </div>
+      </div>
+
+      <div id="messages" class="messages"></div>
+
+      <div class="typing" id="typingLine" style="height:18px"></div>
+
+      <div class="inputRow">
+        <input id="msgInput" type="text" placeholder="Type a message..." disabled />
+        <button id="sendBtn" disabled>Send</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="font-weight:600;margin-bottom:8px">Users</div>
+      <div id="users" class="users"></div>
+      <div style="margin-top:auto;font-size:12px;color:#666">Connect to <strong>http://HOST_IP:3000</strong> on the same
+        LAN</div>
+    </div>
+  </div>
+
+  <script src="client.js"></script>
+</body>
+
+</html>

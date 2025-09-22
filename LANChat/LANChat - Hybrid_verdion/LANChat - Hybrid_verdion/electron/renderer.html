@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>LAN Chat - Electron</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        #messages {
+            height: 80vh;
+            overflow-y: auto;
+            border-bottom: 1px solid #ccc;
+            padding: 10px;
+        }
+
+        #form {
+            display: flex;
+        }
+
+        #input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-top: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px;
+            border: none;
+            border-top: 1px solid #ccc;
+            background: #0078d7;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="messages"></div>
+    <form id="form">
+        <input id="input" autocomplete="off" /><button>Send</button>
+    </form>
+    <script src="renderer.js"></script>
+</body>
+
+</html>

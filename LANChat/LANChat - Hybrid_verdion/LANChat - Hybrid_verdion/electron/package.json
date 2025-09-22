@@ -1,0 +1,12 @@
+{
+    "name": "lan-chat-electron",
+    "version": "1.0.0",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron ."
+    },
+    "dependencies": {
+        "electron": "^30.0.0",
+        "ws": "^8.17.0"
+    }
+}
