@@ -1,18 +1,18 @@
 {
-  "name": "labchat",
+  "name": "lan-chat-server",
   "version": "1.0.0",
-  "description": "",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "pkg server.js --targets node18-win-x64 --output LANChatServer.exe"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
-    "express": "^5.1.0",
-    "ws": "^8.18.3"
+    "express": "^4.19.2",
+    "ws": "^8.17.0"
+  },
+  "pkg": {
+    "assets": [
+      "public/**/*"
+    ]
   }
 }
